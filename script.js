@@ -171,3 +171,53 @@
     setTimeout(boot, 400);
   }
 })();
+
+/* ---------- Scroll reveal : text & sections rise gently into view ---------- */
+(function () {
+  "use strict";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  var targets = [];
+
+  // Standalone blocks fade up as one.
+  [".section-head", ".svc-hero", ".prose", ".reserve-copy", ".reserve-actions",
+   ".booking-hint", ".about-media", ".about-copy", ".hero-values"].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) { targets.push(el); });
+  });
+
+  // Groups: children rise with a small stagger.
+  [".cards", ".gallery", ".related-grid", ".trust-inner", ".svc-pricing", ".faq"].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (group) {
+      Array.prototype.slice.call(group.children).forEach(function (child, i) {
+        if (i < 4) child.classList.add("reveal-d" + (i + 1));
+        targets.push(child);
+      });
+    });
+  });
+
+  if (!targets.length) return;
+
+  // Only now do we allow the hidden state (CSS is gated on .js-motion), so a
+  // JS failure or an observer that never fires can never leave content invisible.
+  document.documentElement.classList.add("js-motion");
+  targets.forEach(function (el) { el.classList.add("reveal"); });
+
+  function show(el) { el.classList.add("is-visible"); }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  targets.forEach(function (el) { io.observe(el); });
+
+  // Safety net: if anything is still hidden after a few seconds (e.g. the tab
+  // was never composited), reveal it so nothing stays stuck invisible.
+  setTimeout(function () {
+    targets.forEach(function (el) {
+      if (!el.classList.contains("is-visible")) { io.unobserve(el); show(el); }
+    });
+  }, 2600);
+})();

@@ -659,6 +659,17 @@ a.contact-item:hover { transform: translateY(-4px); }
 .note-box p { margin: 0; color: var(--ink-soft); line-height: 1.65; font-size: .98rem; }
 .note-box strong { color: var(--sage-deep); }
 
+/* ---- Scroll reveal (motion) ---- */
+/* Elements only hide once JS adds .js-motion, so content is always visible without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1); will-change: opacity, transform; }
+  html.js-motion .reveal.is-visible { opacity: 1; transform: none; }
+  html.js-motion .reveal.reveal-d1 { transition-delay: .07s; }
+  html.js-motion .reveal.reveal-d2 { transition-delay: .14s; }
+  html.js-motion .reveal.reveal-d3 { transition-delay: .21s; }
+  html.js-motion .reveal.reveal-d4 { transition-delay: .28s; }
+}
+
 .card-link {
   display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem;
   color: var(--sage-deep); font-weight: 600; font-size: .95rem; text-decoration: none;
