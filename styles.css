@@ -465,10 +465,6 @@ a.contact-item:hover { transform: translateY(-4px); }
 .footer-legal-links { width: 100%; text-align: center; margin: .1rem 0 0; display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
 .footer-legal-links a { color: #9aa591; text-decoration: none; font-size: .82rem; }
 .footer-legal-links a:hover { color: #fbf8f4; }
-.footer-credit { width: 100%; text-align: center; margin: .4rem 0 0; font-size: .78rem; color: #9aa591; }
-.footer-credit a { color: #c4cbbd; text-decoration: underline; text-underline-offset: 2px; }
-.footer-credit a:hover { color: #fbf8f4; }
-@media (max-width: 760px) { .footer-credit { padding-bottom: 4.5rem; } }
 
 /* ============ 404 PAGE ============ */
 .error-page { max-width: 640px; margin: 0 auto; padding: clamp(3rem, 9vw, 6rem) 0; text-align: center; }
